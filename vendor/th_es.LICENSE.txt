@@ -1,0 +1,9 @@
+Files: dictionaries/es/*
+Copyright: Santiago Bosio <santiago.bosio@gmail.com>
+License: GPL-3+ or LGPL-3+ or MPL-1.1+
+
+Files: dictionaries/es/th_es_ANY_v2.dat
+       dictionaries/es/README_th_es_ANY.txt
+Copyright: Marcelo Garrone <mgarrone@users.sf.net>
+License: LGPL-2.1
+

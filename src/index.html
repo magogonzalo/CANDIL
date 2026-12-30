@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Candil</title>
+<style>/*CSS*/</style>
+</head>
+<body data-mode="word">
+<div id="boot" role="status"><p><i></i><b aria-label="Candil"><span>C</span><span>a</span><span>n</span><span>d</span><span>i</span><span>l</span></b></p><small>Abriendo la biblioteca…</small></div>
+<div id="app">
+  <header>
+    <button data-act="menu" title="Menú" aria-label="Menú">☰</button>
+    <h1 class="brand"><i></i><span>Candil</span></h1>
+    <input class="title" id="ptitle" aria-label="Título del proyecto">
+    <button data-act="quicksave" class="floppy" title="Guardar (Ctrl+S)" aria-label="Guardar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4M7 20v-6h10v6"/></svg></button>
+    <button data-act="format" class="fmtbtn" title="Panel de formato" aria-label="Formato">Aa ▾</button>
+    <div id="modes" class="seg" role="group" aria-label="Modo de escritura">
+      <button data-mode-btn="word" title="Alt+1">Word</button><button data-mode-btn="focus" title="Alt+2">Concentración</button><button data-mode-btn="manu" title="Alt+3">Manuscrito</button><button data-mode-btn="book" title="Alt+4">Libro</button>
+    </div>
+    <button data-act="cloud" id="cloud">Drive: conectar</button>
+    <button data-act="library" class="libbtn" aria-label="Biblioteca"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 5l3.8-1 3 15-3.8 1z" transform="translate(-1.3 0)"/></svg><span>Biblioteca</span></button>
+    <button data-act="print" title="Ctrl+P">Imprimir</button>
+    <button data-act="export">Exportar</button>
+  </header>
+  <div id="tools">
+    <button data-act="undo" title="Deshacer" aria-label="Deshacer">↶</button>
+    <button data-act="redo" title="Rehacer" aria-label="Rehacer">↷</button>
+    <span class="sep"></span>
+    <button data-act="print" class="m-only">Imprimir</button>
+    <button data-act="export" class="m-only">Exportar</button>
+    <button data-act="insert" class="primary">+ Insertar</button>
+    <button data-act="studio">Estudio</button>
+    <button data-act="insights">Informe</button>
+    <button data-act="board">Tarjetas</button>
+    <button data-act="show">Escaleta</button>
+    <button data-act="stage">Escenario</button>
+    <button data-act="read">Escuchar</button>
+    <button data-act="dictate">Dictar</button>
+    <span class="sep"></span>
+    <select id="block" aria-label="Estilo de párrafo"><option value="p">Texto</option><option value="h1">Título</option><option value="h2">Subtítulo</option><option value="quote">Cita</option></select>
+    <select id="element" aria-label="Elemento de guion" title="Tab cambia de elemento"></select>
+    <select id="font" aria-label="Tipografía"></select>
+    <select id="cue" aria-label="Insertar marca de actuación"></select>
+    <span class="sep"></span>
+    <button data-act="bold" data-mark="bold" title="Negrita (Ctrl+B)"><b>N</b></button>
+    <button data-act="italic" data-mark="italic" title="Itálica (Ctrl+I)"><i>I</i></button>
+    <button data-act="underline" data-mark="underline" title="Subrayado (Ctrl+U)"><u>S</u></button>
+    <button data-act="strike" data-mark="strike" title="Tachado (Ctrl+Mayús+S)"><s>T</s></button>
+    <span id="booktools">
+      <span class="sep"></span>
+      <button data-align="left" title="Alinear a la izquierda">Izq.</button>
+      <button data-align="center" title="Centrar">Centro</button>
+      <button data-align="right" title="Alinear a la derecha">Der.</button>
+      <button data-align="justify" title="Justificar">Justif.</button>
+      <span class="sep"></span>
+      <button data-act="ul" title="Lista con viñetas">• Lista</button>
+      <button data-act="ol" title="Lista numerada">1. Lista</button>
+      <button data-act="sep" title="Separador de escena">* * *</button>
+    </span>
+    <span class="sep"></span>
+    <button data-act="find">Buscar</button>
+    <button data-act="panel">Notas y fichas</button>
+    <button data-act="spell" title="Corrector">Corrector ✓</button>
+    <button data-act="keyboard" class="touchonly">Ocultar teclado</button>
+    <span class="sep"></span>
+    <select id="page" aria-label="Tamaño de página"></select>
+    <select id="papercolor" aria-label="Color de la hoja"><option value="blanco">Hoja blanca</option><option value="calido">Hoja cálida</option><option value="sepia">Hoja sepia</option></select>
+    <button data-act="dark" title="Modo oscuro">Oscuro</button>
+  </div>
+  <main>
+    <aside id="nav">
+      <ol id="chapters"></ol>
+      <div class="navbtns">
+        <button data-act="addchap" class="primary">+ Nueva parte</button>
+        <button data-act="up" title="Subir" aria-label="Subir">↑</button>
+        <button data-act="down" title="Bajar" aria-label="Bajar">↓</button>
+        <button data-act="delchap">Borrar</button>
+      </div>
+    </aside>
+    <div id="scroll"><div id="paper"></div></div>
+    <aside id="side"></aside>
+  </main>
+  <footer><span id="saved"></span><span id="stats" style="display:contents"></span></footer>
+  <nav id="dock" aria-label="Atajos"><button type="button" data-act="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Capítulos</span></button><button type="button" data-act="insert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Insertar</span></button><button type="button" data-act="find"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13zM15.5 15.5 20 20"/></svg><span>Buscar</span></button><button type="button" data-act="world"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Mundo</span></button><button type="button" data-act="maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Mapas</span></button><button type="button" data-act="threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8.5 8.5l7 7M9.5 6.5H18v6"/></svg><span>Hilos</span></button><button type="button" data-act="board"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Tarjetas</span></button><button type="button" data-act="health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Revisar</span></button><button type="button" data-act="design"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 15.5 4.5l4 3L9 21H5zM13.5 7.5l4 3"/></svg><span>Estilo</span></button></nav>
+</div>
+<canvas id="lamp" aria-hidden="true"></canvas>
+<div id="rail" aria-hidden="true"><div id="carriage"><i></i><i></i><i></i></div></div>
+<div id="candle" aria-hidden="true"></div>
+<div id="pen" aria-hidden="true">
+  <svg class="cast far" width="240" height="32" viewBox="0 -16 240 32"><path d="M0 0 L22 -7 L36 -6 L62 -10 L68 -11 L146 -11 L151 -12 L206 -13 L214 -10 Q234 -8 234 0 Q234 8 214 10 L151 11 L146 11.5 L68 11 L62 10 L36 7 L22 7 Z" fill="#1a0c04"/></svg>
+  <svg class="cast near" width="240" height="32" viewBox="0 -16 240 32"><path d="M0 0 L22 -7 L36 -6 L62 -10 L68 -11 L146 -11 L151 -12 L206 -13 L214 -10 Q234 -8 234 0 Q234 8 214 10 L151 11 L146 11.5 L68 11 L62 10 L36 7 L22 7 Z" fill="#1a0c04"/></svg>
+  <svg class="quill t-pluma" width="240" height="32" viewBox="0 -16 240 32">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d2f3a"/><stop offset=".3" stop-color="#b5606a"/><stop offset=".55" stop-color="#5a141f"/><stop offset="1" stop-color="#2a060c"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe9a6"/><stop offset=".55" stop-color="#c29a3f"/><stop offset="1" stop-color="#6e5018"/></linearGradient>
+  </defs>
+  <path d="M0 0 L22 -7 L36 -6 L36 6 L22 7 Z" fill="url(#gold)"/><path d="M2 0 L24 0" stroke="#3b2a0a" stroke-width="1.2"/><circle cx="25" cy="0" r="1.8" fill="#3b2a0a"/>
+  <path d="M36 -7 L62 -10 L62 10 L36 7 Z" fill="#241017"/>
+  <rect x="62" y="-11" width="6" height="22" fill="url(#gold)"/>
+  <rect x="68" y="-10.5" width="78" height="21" fill="url(#body)"/>
+  <rect x="146" y="-11.5" width="5" height="23" fill="url(#gold)"/>
+  <path d="M151 -11 L214 -10 Q234 -8 234 0 Q234 8 214 10 L151 11 Z" fill="url(#body)"/>
+  <path d="M154 -12 L206 -13 Q211 -11 206 -10 L154 -9 Z" fill="url(#gold)"/>
+  </svg>
+  <svg class="quill t-ave" width="300" height="80" viewBox="0 -40 300 80">
+    <path d="M0 0 L20 -3 L58 -3.5 L58 3.5 L20 3 Z" fill="#d9c49a"/><path d="M2 0 L22 0" stroke="#4a3514" stroke-width="1"/>
+    <path d="M58 -3 C90 -22 150 -36 214 -30 C252 -26 282 -14 298 -4 C270 -6 262 2 250 6 L262 8 C228 22 170 26 128 17 L138 14 C108 14 80 9 58 3 Z" fill="#f4efe4" fill-opacity=".72"/>
+    <path d="M58 0 C130 -5 220 -12 298 -4" fill="none" stroke="#b8a67c" stroke-width="2.2"/>
+    <path d="M90 -4 L140 -26 M124 -6 L188 -30 M164 -8 L232 -25 M206 -9 L266 -17 M96 0 L136 14 M140 -3 L190 20 M186 -6 L232 15" stroke="#cfc3a6" stroke-width="1"/>
+  </svg>
+  <svg class="quill t-lapiz" width="240" height="32" viewBox="0 -16 240 32">
+    <path d="M0 0 L28 -9 L28 9 Z" fill="#d8b384"/><path d="M0 0 L9 -3 L9 3 Z" fill="#2c2c30"/>
+    <rect x="28" y="-9" width="176" height="18" fill="#e0a526"/><rect x="28" y="-9" width="176" height="6" fill="#f2c14e"/><rect x="28" y="4" width="176" height="5" fill="#b9831a"/>
+    <rect x="204" y="-9.5" width="14" height="19" fill="#b9bcc4"/><path d="M208 -9 V9 M213 -9 V9" stroke="#80838d" stroke-width="1.4"/>
+    <path d="M218 -9 H228 Q236 -8 236 0 Q236 8 228 9 H218 Z" fill="#d9707a"/>
+  </svg>
+</div>
+<div id="turn" aria-hidden="true"></div>
+<button id="prev" data-act="prev" aria-label="Página anterior">‹</button>
+<button id="next" data-act="next" aria-label="Página siguiente">›</button>
+<div id="fbar">
+  <div class="seg" role="group" aria-label="Modo de escritura"><button data-mode-btn="word">Word</button><button data-mode-btn="focus">Concentración</button><button data-mode-btn="manu">Manuscrito</button><button data-mode-btn="book">Libro</button></div>
+  <span id="fwords"></span><span id="pageinfo"></span>
+  <button data-act="keyboard" class="touchonly">Ocultar teclado</button>
+  <button data-act="opts" class="narrowonly">Opciones</button>
+  <div class="opts">
+    <button data-act="library">Biblioteca</button>
+    <button data-act="print">Imprimir</button>
+    <button data-act="read">Escuchar</button>
+    <button data-act="dictate">Dictar</button>
+    <button data-act="ffind">Buscar</button>
+    <button data-act="fnotes">Notas de edición ✎</button>
+    <button data-act="spell">Corrector ✓</button>
+    <select id="mood" class="only-focus" aria-label="Ambiente"><option value="tinta">Tinta electrónica</option><option value="atardecer">Atardecer</option><option value="noche">Noche</option><option value="papel">Papel</option></select>
+    <select id="hand" class="only-manu" aria-label="Letra manuscrita"></select>
+    <select id="pentype" class="only-manu" aria-label="Con qué escribes"><option value="pluma">Estilográfica</option><option value="ave">Pluma de ave</option><option value="lapiz">Lápiz</option></select>
+    <select id="inksel" class="only-manu" aria-label="Color de la tinta"><option value="negra">Tinta negra</option><option value="azul">Tinta azul</option><option value="sepia">Tinta sepia</option><option value="roja">Tinta roja</option></select>
+    <select id="leaf" class="only-manu" aria-label="Tipo de hoja"><option value="lisa">Pergamino liso</option><option value="rayada">Pergamino rayado</option></select>
+    <select id="candlesel" class="only-manu" aria-label="Posición de la vela"><option value="izquierda">Vela a la izquierda</option><option value="arriba">Vela arriba</option><option value="derecha">Vela a la derecha</option></select>
+    <select id="papercolor2" class="only-book" aria-label="Color de la hoja"><option value="blanco">Hoja blanca</option><option value="calido">Hoja cálida</option><option value="sepia">Hoja sepia</option></select>
+    <button data-act="dark">Oscuro</button>
+    <button data-act="sound">Sonido no</button>
+    <button data-act="smaller" title="Letra más pequeña">A−</button>
+    <button data-act="bigger" title="Letra más grande">A+</button>
+  </div>
+  <button data-act="exit" title="Esc">Salir</button>
+</div>
+<div id="quick">
+  <button data-act="studio" class="q-studio" title="Estudio de la máquina" aria-label="Estudio de la máquina de escribir"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2.2"/><circle cx="8" cy="16" r="2.2"/></svg></button>
+  <div class="q-top">
+    <button data-act="dark" class="switch" role="switch" aria-checked="false" title="Modo oscuro" aria-label="Modo oscuro"><span aria-hidden="true">☀</span><span aria-hidden="true">☾</span><i></i></button>
+    <button data-act="help" class="q-help" title="Ayuda" aria-label="Ayuda">?</button>
+  </div>
+  <button data-act="format" class="q-format" aria-label="Formato">Aa</button>
+  <button data-act="export" class="q-export" title="Exportar" aria-label="Exportar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v6h14v-6"/></svg></button>
+  <button data-act="quicksave" class="floppy" title="Guardar" aria-label="Guardar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h7V4M7 20v-6h10v6"/></svg></button>
+  <button data-act="exit" class="q-exit" title="Salir de concentración" aria-label="Salir de concentración">✕</button>
+</div>
+<div id="sheet" role="dialog" aria-label="Formato" hidden></div>
+<div id="library" hidden>
+  <div class="libbrand"><h1 class="brand"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 3c4 5 4 8 0 11-4-3-4-6 0-11Z" fill="#ffb347"/><path d="M5 18h19c3-1 5-3 5-5 1 5-2 9-7 10l-2 4h-8l-2-4c-3-1-5-3-5-5Z" fill="#c8a25a"/></svg>Candil</h1></div>
+  <nav class="libhead" aria-label="Secciones">
+    <button data-act="closelib"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l4 4L8 20H4v-4Z"/></svg><span>Al texto</span></button>
+    <button data-act="show"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Escaleta</span></button>
+    <button data-act="backups"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m-4-4 4 4 4-4M5 19h14"/></svg><span>Copias</span></button>
+    <button data-act="import"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V5m-4 4 4-4 4 4M5 19h14"/></svg><span>Importar</span></button>
+  </nav>
+  <div id="desk"></div>
+  <section><h2>Libros y guiones</h2><div class="shelf" id="shelf-books"></div></section>
+  <section><h2>Cuadernos</h2><div class="shelf" id="shelf-notes"></div></section>
+  <section><h2>Folios</h2><div class="shelf" id="shelf-sheets"></div></section>
+</div>
+<div id="cover" hidden>
+  <div class="stage3">
+    <div class="hard">
+      <div class="inside"><div class="exlibris"><svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true"><path d="M16 3c4 5 4 8 0 11-4-3-4-6 0-11Z" fill="#d9871f"/><path d="M5 18h19c3-1 5-3 5-5 1 5-2 9-7 10l-2 4h-8l-2-4c-3-1-5-3-5-5Z" fill="#9a7a3a"/></svg><p>Empieza a escribir.</p></div></div>
+      <button class="front face" data-act="open"><span class="frame"><h2></h2><span class="sub"></span><span class="who"></span></span></button>
+    </div>
+    <p class="openhint">Toca el libro para abrirlo</p>
+  </div>
+  <div class="coverbar">
+    <button data-act="skip" class="skip">Ir directo al texto</button>
+    <div>
+      <button data-act="library"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16M9 4v16M13 5l5 15"/></svg><span>Biblioteca</span></button>
+      <button data-act="custom"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l4 4L8 20H4v-4Z"/></svg><span>Tapa</span></button>
+      <button data-act="spin"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9ZM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Ver en 3D</span></button>
+      <button data-act="remove"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg><span>Borrar</span></button>
+    </div>
+  </div>
+</div>
+<div id="board" hidden></div>
+<div id="show" hidden></div>
+<div id="stage" hidden></div>
+<div id="voice" hidden></div>
+<div id="suggest" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="studio" hidden></div>
+<div id="insights" hidden></div>
+<div id="book3d" hidden></div>
+<div id="tour" hidden></div>
+<div id="menu" hidden><nav aria-label="Menú"><p class="mtitle">Candil</p><input id="menusearch" type="search" placeholder="¿Qué buscas?" aria-label="Buscar en el menú"><div id="recent"></div><section data-g="Escribir"><button class="grp">Escribir</button><button data-act="closemenu" data-menu>Escribir</button><button data-act="nav" data-menu>Capítulos</button><button data-act="insert" data-menu>Insertar</button><button data-act="find" data-menu>Buscar</button><button data-act="synonyms" data-menu>Sinónimos</button><button data-act="footnote" data-menu>Nota al pie</button><button data-act="comments" data-menu>Comentarios</button><button data-act="resume" data-menu>Dónde lo dejé</button><button data-act="pageview" data-menu>Vista de página</button></section><section data-g="Organizar"><button class="grp">Organizar</button><button data-act="board" data-menu>Tarjetas</button><button data-act="drafts" data-menu>Borradores</button><button data-act="threads">Personajes e hilos</button><button data-act="world" data-menu>Mundo</button><button data-act="timeline" data-menu>Línea de tiempo</button><button data-act="maps" data-menu>Mapas</button><button data-act="sources" data-menu>Fuentes de consulta</button><button data-act="series" data-menu>Serie y versiones</button><button data-act="moodboard" data-menu>Tablero libre</button><button data-act="alphabets" data-menu>Alfabetos</button></section><section data-g="Planificar"><button class="grp">Planificar</button><button data-act="goals" data-menu>Metas</button><button data-act="stats" data-menu>Estadísticas</button><button data-act="calendar" data-menu>Calendario</button><button data-act="launch" data-menu>Plan de lanzamiento</button></section><section data-g="Revisar"><button class="grp">Revisar</button><button data-act="health" data-menu>Salud del libro</button><button data-act="continuity" data-menu>Continuidad</button><button data-act="rename" data-menu>Cambiar un nombre</button><button data-act="writing" data-menu>Muletillas y estilo</button><button data-act="rhymes" data-menu>Rimas</button><button data-act="bookindex" data-menu>Índice y permisos</button><button data-act="insights" data-menu>Informe del texto</button></section><section data-g="Terminar"><button class="grp">Terminar</button><button data-act="design" data-menu>Estilo del libro</button><button data-act="custom" data-menu>Tapa</button><button data-act="print" data-menu>Imprimir</button><button data-act="export" data-menu>Exportar</button><button data-act="import" data-menu>Importar</button></section><section data-g="Actuar"><button class="grp">Actuar</button><button data-act="stage" data-menu>Escenario</button><button data-act="show" data-menu>Escaleta del show</button><button data-act="audio" data-menu>Audiolibro y voz</button></section><section data-g="La app"><button class="grp">La app</button><button data-act="library" data-menu>Biblioteca</button><button data-act="look" data-menu>Apariencia</button><button data-act="studio" data-menu>Estudio de la máquina</button><button data-act="help" data-menu>Guía completa</button></section></nav></div>
+<div id="focusbg" aria-hidden="true"></div>
+<div id="pro" hidden></div>
+<div id="press" hidden></div>
+<div id="sprint" hidden></div>
+<div id="ctx" role="toolbar" aria-label="Opciones del elemento" hidden></div>
+<div id="resume" hidden></div>
+<button id="pvexit" data-act="pageview" hidden>Volver a escribir</button>
+<input type="file" id="imgfile" accept="image/*" hidden>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="file" accept=".docx,.odt,.rtf,.txt,.md,.fdx,.fountain,.candil,.json,.zip" hidden>
+<script>/*JS*/</script>
+</body>
+</html>

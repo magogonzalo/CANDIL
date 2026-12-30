@@ -1,0 +1,13 @@
+# compilados
+node_modules/
+dist/
+build/test/
+android/out/
+# PRIVADO: nunca subir
+*.keystore
+*.jks
+candil.pass
+client_secret*.json
+local.properties
+*.apk
+*.zip

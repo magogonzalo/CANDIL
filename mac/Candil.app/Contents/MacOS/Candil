@@ -1,0 +1,4 @@
+#!/bin/sh
+# Elige el programa según el procesador del Mac
+DIR="$(dirname "$0")/../Resources"
+if [ "$(uname -m)" = "arm64" ]; then exec "$DIR/candil-arm64"; else exec "$DIR/candil-amd64"; fi
