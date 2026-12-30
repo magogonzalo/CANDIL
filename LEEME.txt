@@ -1,0 +1,4 @@
+1. Descomprime. En Android Studio: File > Open > carpeta Candil-android. Espera a que termine "Gradle sync".
+2. Conecta el teléfono con la depuración USB activada y pulsa Run (triángulo verde).
+3. Si aparece un error, copia el texto rojo completo (pestaña Build) y pégalo en el chat.
+IMPORTANTE: no desinstales la app del teléfono (perderías los textos). No compartas app/candil.keystore.
